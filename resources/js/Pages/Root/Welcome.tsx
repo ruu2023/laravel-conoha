@@ -25,6 +25,17 @@ type FeaturedApp = {
     image?: string;
 };
 
+type IosApp = {
+    name: string;
+    subtitle: string;
+    desc: string;
+    url: string;
+    icon: string;
+    category: string;
+    badge?: string;
+    accent: string;
+};
+
 // 実際に完成・公開済みのアプリのみ。dockerfilesはまだ「準備中」のスタブなので
 // 完成したら追加する。techpulse/zundamonはGoogleログイン制限があり、未許可の
 // 訪問者を403に誘導してしまうためLPには載せない。
@@ -168,6 +179,87 @@ function FeaturedAppCard({ app }: { app: FeaturedApp }) {
     );
 }
 
+const IOS_APPS: IosApp[] = [
+    {
+        name: "今日のTop3",
+        subtitle: "3つだけ達成するToDo",
+        desc: "1日に登録できるタスクは最大3件だけ。本当に大事なことだけに絞って迷わず動き、タスク完了時には全力で褒めてくれるシンプルなToDoアプリ。",
+        url: "https://apps.apple.com/jp/app/%E4%BB%8A%E6%97%A5%E3%81%AEtop3/id6802238719",
+        icon: "/top3-icon.jpg",
+        category: "仕事効率化",
+        badge: "イチオシ",
+        accent: "#f59e0b",
+    },
+    {
+        name: "SpendSnap",
+        subtitle: "サッと家計簿",
+        desc: "「買い物したら金額だけすぐ記録」。GPS位置情報を自動で残し、支出の場所と金額をストレスなく記録できる超シンプル家計簿。",
+        url: "https://apps.apple.com/jp/app/spendsnap-%E3%82%B5%E3%83%83%E3%81%A8%E5%AE%B6%E8%A8%88%E7%B0%BF/id6804364208",
+        icon: "/spendsnap-icon.jpg",
+        category: "ファイナンス",
+        accent: "#10b981",
+    },
+    {
+        name: "VoiceBooker",
+        subtitle: "声で残す読書メモ",
+        desc: "本の感想を声で話すだけで自動文字起こし。Google Books連携で表紙や著者情報を紐付け、読みっぱなしを防ぐ音声読書メモアプリ。",
+        url: "https://apps.apple.com/jp/app/voicebooker/id6800273357",
+        icon: "/voicebooker-icon.jpg",
+        category: "ブック",
+        accent: "#8b5cf6",
+    },
+];
+
+function IosAppCard({ app }: { app: IosApp }) {
+    return (
+        <div className="group relative flex flex-col rounded-3xl border border-black/10 bg-white p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.12)]">
+            <div className="mb-4 flex items-start justify-between gap-4">
+                <img
+                    src={app.icon}
+                    alt={`${app.name}のアプリアイコン`}
+                    className="size-16 rounded-[18px] border border-black/10 object-cover shadow-md transition-transform duration-200 group-hover:scale-105"
+                />
+                <div className="flex flex-col items-end gap-1.5">
+                    {app.badge && (
+                        <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                            ★ {app.badge}
+                        </span>
+                    )}
+                    <span className="inline-flex items-center rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-medium text-neutral-600">
+                        {app.category}
+                    </span>
+                    <span className="text-[10px] font-medium text-neutral-400">iOS 17+ · 無料</span>
+                </div>
+            </div>
+            <div className="mb-2">
+                <h3 className="m-0 text-lg font-bold text-neutral-900 group-hover:text-neutral-700">
+                    {app.name}
+                </h3>
+                <p className="m-0 text-xs font-semibold" style={{ color: app.accent }}>
+                    {app.subtitle}
+                </p>
+            </div>
+            <p className="m-0 mb-6 text-xs leading-relaxed text-neutral-600 line-clamp-3">
+                {app.desc}
+            </p>
+            <div className="mt-auto pt-2">
+                <a
+                    href={app.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-neutral-900 px-4 py-2.5 text-xs font-semibold text-white no-underline transition-all duration-150 hover:bg-neutral-800 hover:shadow-md"
+                >
+                    <svg className="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 7.17c.61-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.63 1.34-.56.64-1.04 1.69-.91 2.71 1.01.08 2.01-.48 2.62-1.2z" />
+                    </svg>
+                    <span>App Store で見る</span>
+                    <span className="text-neutral-400">↗</span>
+                </a>
+            </div>
+        </div>
+    );
+}
+
 function PostGridCard({ post }: { post: Post }) {
     const accent = post.day % 2 === 0 ? "#2563eb" : "#7c3aed";
     return (
@@ -214,6 +306,12 @@ export default function Welcome({ posts }: { posts: Post[] }) {
                         <nav className="hidden gap-8 text-sm font-medium text-neutral-500 sm:flex">
                             <a href="#top" className="text-inherit no-underline hover:text-neutral-900">
                                 ホーム
+                            </a>
+                            <a href="#ios-apps" className="text-inherit no-underline hover:text-neutral-900">
+                                iOSアプリ
+                            </a>
+                            <a href="#featured" className="text-inherit no-underline hover:text-neutral-900">
+                                おすすめWeb
                             </a>
                             <a href="#all-apps" className="text-inherit no-underline hover:text-neutral-900">
                                 すべてのアプリ
@@ -311,12 +409,31 @@ export default function Welcome({ posts }: { posts: Post[] }) {
             {/* Featured Apps */}
             <section id="featured" className="mx-auto max-w-[1200px] px-6 pb-6 pt-16">
                 <div className="mb-11 text-center">
-                    <h2 className="m-0 mb-3 text-[34px] font-extrabold tracking-tight">🚀 おすすめアプリ</h2>
+                    <h2 className="m-0 mb-3 text-[34px] font-extrabold tracking-tight">🚀 おすすめWebアプリ</h2>
                     <p className="m-0 text-base text-neutral-500">特に使ってほしいアプリをピックアップしました。</p>
                 </div>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     {FEATURED_APPS.map((app) => (
                         <FeaturedAppCard key={app.href} app={app} />
+                    ))}
+                </div>
+            </section>
+
+            {/* iOS Apps */}
+            <section id="ios-apps" className="mx-auto max-w-[1200px] px-6 pb-6 pt-20">
+                <div className="mb-11 text-center">
+                    <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-neutral-900 px-3.5 py-1 text-xs font-semibold text-white shadow-sm">
+                        <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 7.17c.61-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.63 1.34-.56.64-1.04 1.69-.91 2.71 1.01.08 2.01-.48 2.62-1.2z" />
+                        </svg>
+                        <span>App Store 配信中</span>
+                    </div>
+                    <h2 className="m-0 mb-3 text-[34px] font-extrabold tracking-tight">📱 iOS Apps</h2>
+                    <p className="m-0 text-base text-neutral-500">App Storeにて公開中のネイティブアプリ。日々のタスクや読書、支出管理を身軽にするツールたち。</p>
+                </div>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                    {IOS_APPS.map((app) => (
+                        <IosAppCard key={app.url} app={app} />
                     ))}
                 </div>
             </section>
