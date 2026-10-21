@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "conoha",
+  "project_id": "ec67fb9a-855f-438c-841e-a0b7c71f09f2"
+}
